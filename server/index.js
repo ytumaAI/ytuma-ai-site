@@ -22,6 +22,14 @@ app.use(express.static(path.join(__dirname, '../public'), {
   etag: false
 }));
 
+// Prevent HTML caching (fixes Render white-page cache)
+app.use((req, res, next) => {
+  if (req.path === "/" || req.path.endsWith(".html")) {
+    res.setHeader("Cache-Control", "no-store");
+  }
+  next();
+});
+
 app.use(bodyParser.json());
 
 app.post('/api/contact', async (req, res) => {
